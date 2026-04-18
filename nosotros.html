@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros · Property Realtors — La historia</title>
+  <meta name="description" content="La historia de Property Realtors. Fundada el 21 de agosto de 2024 por Xavier Espinoza y Thanne Campozano — la primera inmobiliaria de Cuenca potenciada con IA." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:   { DEFAULT: '#C9A961', light: '#E5D4A1', dark: '#967738' },
+            ink:    '#111111',
+            ink2:   '#1a1a1a',
+            bone:   '#FAF8F3',
+            mist:   '#EFEDE7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans:  ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #111; background: #FAF8F3; font-weight: 300; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+
+    .eyebrow { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500; }
+    .chapter-num { font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; }
+
+    .hairline { height: 1px; background: #111; opacity: .15; }
+    .hairline-gold { height: 1px; background: #C9A961; }
+    .hairline-bone { height: 1px; background: rgba(250,248,243,.18); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.3s cubic-bezier(.2,.8,.2,1), transform 1.3s cubic-bezier(.2,.8,.2,1); }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+
+    /* NAV */
+    nav.site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 14px 0;
+      transition: background .5s ease, backdrop-filter .5s ease, padding .5s ease;
+      color: #111;
+      background: rgba(250,248,243,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(17,17,17,.08);
+    }
+    .nav-link { letter-spacing: .3em; font-size: 10.5px; text-transform: uppercase; transition: color .3s ease; }
+    .nav-link:hover { color: #C9A961; }
+
+    .ed-link { position: relative; display: inline-block; padding-bottom: 4px; }
+    .ed-link::after {
+      content:''; position:absolute; left:0; bottom:0; height:1px; width:100%;
+      background: currentColor;
+      transform: scaleX(1); transform-origin: right; transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    }
+    .ed-link:hover::after { transform: scaleX(0); transform-origin: left; }
+
+    .btn-gold { background: #C9A961; color: #111; letter-spacing: .25em; font-size: 10.5px; font-weight: 500; text-transform: uppercase; transition: all .5s cubic-bezier(.2,.8,.2,1); }
+    .btn-gold:hover { background: #111; color: #FAF8F3; }
+
+    .btn-ink { background: #111; color: #FAF8F3; letter-spacing: .25em; font-size: 10.5px; font-weight: 500; text-transform: uppercase; transition: all .5s cubic-bezier(.2,.8,.2,1); }
+    .btn-ink:hover { background: #C9A961; color: #111; }
+
+    .shell { max-width: 1440px; margin: 0 auto; }
+
+    /* Logo visibility */
+    #navLogo, .footer-logo {
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,.25)) brightness(1.1) contrast(1.05);
+      transition: height .5s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+    }
+
+    /* Page hero */
+    .page-hero {
+      position: relative;
+      padding-top: 200px;
+      padding-bottom: 120px;
+      background: linear-gradient(180deg, #EFEDE7 0%, #FAF8F3 100%);
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content:''; position:absolute; inset:0;
+      background-image: radial-gradient(circle, rgba(201,169,97,.2) 1px, transparent 1.5px);
+      background-size: 34px 34px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 35%, transparent 100%);
+      opacity: .6;
+      pointer-events: none;
+    }
+
+    /* Date badge */
+    .date-badge {
+      display: inline-flex; align-items: center; gap: 14px;
+      border: 1px solid rgba(17,17,17,.2);
+      padding: 14px 22px;
+      border-radius: 999px;
+    }
+    .date-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #C9A961;
+      animation: aiPulse 2s ease-out infinite;
+    }
+    @keyframes aiPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(201,169,97,.65); }
+      70%  { box-shadow: 0 0 0 10px rgba(201,169,97,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,169,97,0); }
+    }
+
+    /* Founder card */
+    .founder-photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #EFEDE7;
+    }
+    .founder-photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      transition: transform 1.5s cubic-bezier(.2,.8,.2,1), filter .6s ease;
+      filter: grayscale(.15);
+    }
+    .founder-photo:hover img { transform: scale(1.04); filter: grayscale(0); }
+    .founder-photo::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(17,17,17,.35) 100%);
+      pointer-events: none;
+    }
+    .founder-photo .photo-kicker {
+      position: absolute; left: 24px; top: 24px; z-index: 2;
+      background: rgba(17,17,17,.55);
+      backdrop-filter: blur(10px);
+      color: #FAF8F3;
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 10px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500;
+    }
+    .founder-photo .photo-kicker .gold-dot { color: #C9A961; }
+
+    /* Timeline */
+    .timeline-item { position: relative; padding-left: 36px; padding-bottom: 48px; }
+    .timeline-item::before {
+      content:''; position:absolute; left:5px; top:6px; width: 1px; height: 100%;
+      background: rgba(17,17,17,.15);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot {
+      position: absolute; left: 0; top: 4px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #C9A961; border: 2px solid #FAF8F3;
+      box-shadow: 0 0 0 1px rgba(201,169,97,.4);
+    }
+
+    /* Quote */
+    .founder-quote { position: relative; }
+    .founder-quote::before {
+      content: '«';
+      font-family: 'Cormorant Garamond', serif;
+      color: #C9A961;
+      font-size: 100px;
+      line-height: 1;
+      position: absolute;
+      left: -8px; top: -24px;
+      opacity: .35;
+    }
+
+    /* Floating pill */
+    .contact-pill {
+      position: fixed; bottom: 24px; right: 24px; z-index: 40;
+      background: #111; color: #FAF8F3;
+      padding: 14px 22px; border-radius: 999px;
+      letter-spacing: .25em; font-size: 10.5px; font-weight: 500; text-transform: uppercase;
+      transition: all .4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .contact-pill:hover { background: #C9A961; color: #111; }
+    .contact-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #C9A961; box-shadow: 0 0 0 4px rgba(201,169,97,.25); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px rgba(201,169,97,.25);} 50% { box-shadow: 0 0 0 8px rgba(201,169,97,0);} }
+    .contact-pill:hover .dot { background: #111; box-shadow: 0 0 0 4px rgba(17,17,17,.25); }
+  </style>
+</head>
+
+<body class="bg-bone">
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <div class="shell px-6 md:px-10 grid grid-cols-2 md:grid-cols-3 items-center">
+      <ul class="hidden md:flex gap-8">
+        <li><a href="index.html" class="nav-link ed-link">Inicio</a></li>
+        <li><a href="nosotros.html" class="nav-link ed-link text-gold">Nosotros</a></li>
+        <li><a href="index.html#capitulo-02" class="nav-link ed-link">Servicios</a></li>
+      </ul>
+      <a href="index.html" class="flex justify-center">
+        <img src="assets/logo.png" alt="Property Realtors" class="h-28 md:h-40 w-auto" id="navLogo" />
+      </a>
+      <div class="flex justify-end items-center gap-5">
+        <a href="https://wa.me/593997079711" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 nav-link ed-link">WhatsApp</a>
+        <a href="index.html#capitulo-03" class="hidden md:inline-flex btn-gold px-6 py-3">Agenda</a>
+        <button id="menuBtn" class="md:hidden text-2xl text-ink">≡</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-bone px-6 py-6 space-y-4 border-t border-ink/10">
+      <a href="index.html" class="block nav-link">Inicio</a>
+      <a href="nosotros.html" class="block nav-link text-gold">Nosotros</a>
+      <a href="index.html#capitulo-02" class="block nav-link">Servicios</a>
+      <a href="https://wa.me/593997079711" target="_blank" class="block nav-link">WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="shell px-6 md:px-10 relative">
+      <p class="chapter-num text-gold reveal">— Nuestra historia</p>
+      <p class="eyebrow text-ink/50 mt-3 reveal">Cuenca · Desde 2024</p>
+
+      <h1 class="font-serif font-light text-ink text-5xl md:text-8xl leading-[.98] mt-10 max-w-5xl reveal">
+        Vimos una oportunidad.<br/>
+        <em class="text-gold not-italic">La tomamos.</em>
+      </h1>
+
+      <div class="mt-12 reveal">
+        <div class="date-badge">
+          <span class="dot"></span>
+          <span class="eyebrow text-ink">21 de agosto · 2024</span>
+        </div>
+      </div>
+
+      <div class="mt-16 grid md:grid-cols-12 gap-10 max-w-6xl reveal">
+        <div class="md:col-span-7">
+          <p class="font-serif text-2xl md:text-3xl font-light leading-relaxed text-ink/80">
+            El 21 de agosto de 2024 entendimos que el mercado inmobiliario de Cuenca estaba listo para algo diferente. No una inmobiliaria más — una inmobiliaria <em class="text-gold not-italic">potenciada con inteligencia artificial</em>, sin renunciar al trato cercano que nos define.
+          </p>
+        </div>
+        <div class="md:col-span-5 md:pl-10 md:border-l md:border-ink/15">
+          <p class="text-ink/70 leading-relaxed">
+            Desde ese día construimos Property Realtors sobre una idea simple: combinar la precisión de la IA con el criterio humano. Ser los primeros en Cuenca en hacerlo no fue un objetivo — fue una consecuencia de movernos rápido.
+          </p>
+        </div>
+      </div>
+      <div class="hairline-gold w-24 mt-20"></div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS INTRO -->
+  <section class="py-28 md:py-36">
+    <div class="shell px-6 md:px-10 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-3">
+        <p class="chapter-num text-gold">№ 01</p>
+        <p class="eyebrow text-ink/50 mt-3">Fundadores</p>
+      </div>
+      <div class="md:col-span-9 reveal">
+        <h2 class="font-serif font-light text-4xl md:text-7xl leading-[1.08] text-ink max-w-4xl">
+          Dos perfiles,<br/>
+          <em class="text-gold not-italic">una sola visión</em>.
+        </h2>
+        <p class="text-ink/70 leading-relaxed mt-10 max-w-2xl">
+          Property Realtors nace del encuentro entre la experiencia comercial del sector inmobiliario y la ingeniería de sistemas de IA de última generación. Dos fundadores, dos mundos complementarios, una misma ambición para Cuenca.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER 01 — XAVIER -->
+  <section class="pb-28 md:pb-36">
+    <div class="shell px-6 md:px-10 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="md:col-span-5 reveal">
+        <div class="founder-photo">
+          <span class="photo-kicker"><span class="gold-dot">◆</span> Co-fundador · CEO</span>
+          <img src="assets/xavier.png" alt="Xavier Espinoza — Co-fundador de Property Realtors" />
+        </div>
+      </div>
+      <div class="md:col-span-7 reveal">
+        <p class="chapter-num text-gold">01 — Ingeniería & IA</p>
+        <h3 class="font-serif text-5xl md:text-7xl font-light leading-[1.02] mt-6 text-ink">
+          Xavier<br/>
+          <em class="text-gold not-italic">Espinoza</em>.
+        </h3>
+
+        <div class="mt-10 space-y-6 max-w-xl">
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-24 flex-shrink-0">Edad</span>
+            <span class="text-ink/80">18 años · Emprendedor ecuatoriano</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-24 flex-shrink-0">Especialidad</span>
+            <span class="text-ink/80">Inteligencia artificial aplicada a negocios</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-24 flex-shrink-0">Funda</span>
+            <span class="text-ink/80"><strong class="font-medium text-ink">Scale Project</strong> — Agencia de sistemas de IA en Ecuador</span>
+          </div>
+        </div>
+
+        <p class="text-ink/70 leading-relaxed mt-10 max-w-xl">
+          Xavier aporta a Property Realtors la columna vertebral tecnológica: los agentes de voz, los agentes conversacionales y los modelos de análisis de propiedades son construidos por Scale Project, la agencia que fundó y dirige. Su obsesión por convertir cada operación en un sistema inteligente es lo que permite que la inmobiliaria opere con la precisión de una firma internacional, sin dejar de ser cercana.
+        </p>
+
+        <div class="mt-10 pl-8 founder-quote max-w-xl">
+          <p class="font-serif text-xl md:text-2xl font-light italic text-ink/80 leading-relaxed">
+            La IA no reemplaza el criterio humano — lo amplifica. Esa convicción es lo que nos hizo movernos antes que nadie en Cuenca.
+          </p>
+        </div>
+
+        <div class="hairline-gold w-20 mt-12"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER 02 — THANNE -->
+  <section class="pb-28 md:pb-36 bg-mist py-28 md:py-36">
+    <div class="shell px-6 md:px-10 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="md:col-span-7 md:order-1 order-2 reveal">
+        <p class="chapter-num text-gold">02 — Ventas & Bienes raíces</p>
+        <h3 class="font-serif text-5xl md:text-7xl font-light leading-[1.02] mt-6 text-ink">
+          Thanne<br/>
+          <em class="text-gold not-italic">Campozano</em>.
+        </h3>
+
+        <div class="mt-10 space-y-6 max-w-xl">
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-28 flex-shrink-0">Perfil</span>
+            <span class="text-ink/80">Analista de sistemas · Especialista en ventas</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-28 flex-shrink-0">Experiencia</span>
+            <span class="text-ink/80">Años de trayectoria en bienes raíces</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="eyebrow text-gold mt-1.5 w-28 flex-shrink-0">Enfoque</span>
+            <span class="text-ink/80">Relación directa con clientes · cierre de operaciones</span>
+          </div>
+        </div>
+
+        <p class="text-ink/70 leading-relaxed mt-10 max-w-xl">
+          Thanne trae a Property Realtors años de trayectoria en bienes raíces, un método probado para leer a cada cliente y una capacidad de negociación que se siente desde la primera conversación. Su formación como analista de sistemas le permite entender — y aprovechar — cada herramienta tecnológica que montamos internamente. Es quien asegura que detrás de cada algoritmo haya una persona que escucha, acompaña y cierra.
+        </p>
+
+        <div class="mt-10 pl-8 founder-quote max-w-xl">
+          <p class="font-serif text-xl md:text-2xl font-light italic text-ink/80 leading-relaxed">
+            En bienes raíces las decisiones se toman con el corazón y con los números. Nuestro trabajo es tener ambas piezas alineadas.
+          </p>
+        </div>
+
+        <div class="hairline-gold w-20 mt-12"></div>
+      </div>
+      <div class="md:col-span-5 md:order-2 order-1 reveal">
+        <div class="founder-photo">
+          <span class="photo-kicker"><span class="gold-dot">◆</span> Co-fundadora · CEO</span>
+          <img src="assets/thanne.png" alt="Thanne Campozano — Co-fundadora de Property Realtors" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="py-28 md:py-36">
+    <div class="shell px-6 md:px-10 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-3">
+        <p class="chapter-num text-gold">№ 02</p>
+        <p class="eyebrow text-ink/50 mt-3">Línea de tiempo</p>
+      </div>
+      <div class="md:col-span-9 reveal">
+        <h2 class="font-serif font-light text-4xl md:text-6xl leading-[1.08] text-ink max-w-3xl">
+          De una idea<br/>
+          a una <em class="text-gold not-italic">promesa tangible</em>.
+        </h2>
+
+        <div class="mt-16 max-w-3xl">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="chapter-num text-gold">21 · Agosto · 2024</p>
+            <h4 class="font-serif text-3xl font-light mt-3 text-ink">Nace la idea</h4>
+            <p class="text-ink/70 leading-relaxed mt-3 max-w-xl">
+              Xavier y Thanne identifican la oportunidad: Cuenca necesita una inmobiliaria que combine la tecnología que mueve al mundo con la cercanía que caracteriza a la ciudad. Deciden fundarla.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="chapter-num text-gold">Fines de 2024</p>
+            <h4 class="font-serif text-3xl font-light mt-3 text-ink">Primera infraestructura de IA</h4>
+            <p class="text-ink/70 leading-relaxed mt-3 max-w-xl">
+              Scale Project desarrolla los primeros agentes de voz y conversacionales dedicados exclusivamente al flujo inmobiliario de Property Realtors.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="chapter-num text-gold">2025 · en curso</p>
+            <h4 class="font-serif text-3xl font-light mt-3 text-ink">Crecimiento y consolidación</h4>
+            <p class="text-ink/70 leading-relaxed mt-3 max-w-xl">
+              Llegan los primeros clientes en Cuenca y fuera del país. Ventas cerradas en tiempos récord, inversionistas atendidos desde USA. La tesis funciona.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="chapter-num text-gold">Hoy</p>
+            <h4 class="font-serif text-3xl font-light mt-3 text-ink">La primera con IA en Cuenca</h4>
+            <p class="text-ink/70 leading-relaxed mt-3 max-w-xl">
+              Seguimos siendo pocos, pero bien atendidos. Cada cliente trabaja con dos fundadores presentes — y con una infraestructura de IA que es difícil de encontrar en el sector.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-ink text-bone py-28 md:py-36 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[.07] pointer-events-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+    <div class="shell px-6 md:px-10 relative text-center">
+      <p class="chapter-num text-gold">— Conversemos</p>
+      <h2 class="font-serif font-light text-5xl md:text-8xl leading-[.98] mt-6 max-w-4xl mx-auto reveal">
+        ¿Listo para trabajar<br/>con <em class="text-gold not-italic">la primera</em>?
+      </h2>
+      <p class="text-bone/70 max-w-xl mx-auto mt-10 leading-relaxed reveal">
+        Uno de los fundadores te atenderá personalmente. Sin intermediarios, sin filtros — con la infraestructura de IA detrás para no dejar un solo detalle al azar.
+      </p>
+      <div class="mt-12 flex flex-wrap gap-4 justify-center reveal">
+        <a href="index.html#capitulo-03" class="btn-gold px-10 py-4">Déjanos tus datos</a>
+        <a href="https://wa.me/593997079711" target="_blank" rel="noopener" class="btn-ink border border-bone/30 px-10 py-4">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-bone pt-20 pb-10 border-t border-bone/10">
+    <div class="shell px-6 md:px-10">
+      <div class="grid md:grid-cols-12 gap-10 items-start mb-16">
+        <div class="md:col-span-5">
+          <div class="mb-6">
+            <img src="assets/logo.png" alt="Property Realtors" class="footer-logo h-40 md:h-56 w-auto" />
+          </div>
+          <p class="font-serif text-3xl md:text-4xl font-light leading-tight max-w-sm">
+            El arte de vivir bien,<br/>hecho <em class="text-gold not-italic">inmobiliaria</em>.
+          </p>
+        </div>
+        <div class="md:col-span-2 eyebrow text-bone/50 space-y-3">
+          <p class="text-gold">Navegación</p>
+          <a href="index.html" class="block ed-link">Inicio</a>
+          <a href="nosotros.html" class="block ed-link">Nosotros</a>
+          <a href="index.html#capitulo-02" class="block ed-link">Servicios</a>
+          <a href="index.html#capitulo-03" class="block ed-link">Contacto</a>
+        </div>
+        <div class="md:col-span-2 eyebrow text-bone/50 space-y-3">
+          <p class="text-gold">Redes</p>
+          <a href="https://www.instagram.com/propertyrealtors.ec?igsh=MXFpdHY1anEycmd3aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="block ed-link">Instagram</a>
+          <a href="https://www.facebook.com/share/1CYFHKDzZR/?mibextid=wwXIfr" target="_blank" rel="noopener" class="block ed-link">Facebook</a>
+          <a href="https://wa.me/593997079711" target="_blank" rel="noopener" class="block ed-link">WhatsApp</a>
+        </div>
+        <div class="md:col-span-3 eyebrow text-bone/50 space-y-3">
+          <p class="text-gold">Contacto</p>
+          <a href="tel:+593997079711" class="block ed-link normal-case tracking-normal text-sm">+593 99 707 9711</a>
+          <a href="mailto:propertyrealtorsgroup@gmail.com" class="block ed-link normal-case tracking-normal text-sm">propertyrealtorsgroup@gmail.com</a>
+          <p class="normal-case tracking-normal text-sm text-bone/70">Cuenca · Ecuador</p>
+        </div>
+      </div>
+      <div class="hairline-bone"></div>
+      <div class="flex flex-col md:flex-row justify-between gap-3 pt-6 eyebrow text-bone/40">
+        <p>© <span id="year"></span> Property Realtors · Todos los derechos reservados</p>
+        <p>Cuenca · Ecuador</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CTA -->
+  <a href="index.html#capitulo-03" class="contact-pill">
+    <span class="dot"></span>
+    <span>Contáctanos</span>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
